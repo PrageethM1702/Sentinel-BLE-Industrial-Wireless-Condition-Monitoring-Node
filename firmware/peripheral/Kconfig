@@ -1,0 +1,53 @@
+mainmenu "Sentinel-BLE peripheral"
+
+source "Kconfig.zephyr"
+
+choice SENTINEL_SENSOR_BACKEND
+	prompt "Sensor backend"
+	default SENTINEL_SENSOR_BACKEND_SIMULATED
+
+config SENTINEL_SENSOR_BACKEND_SIMULATED
+	bool "Deterministic simulated sensor provider"
+
+config SENTINEL_SENSOR_BACKEND_NRF52840
+	bool "Sensirion SHT45 and Analog Devices ADXL1002 on nRF52840 DK"
+	select ADC
+	select SENSOR
+	select SHT4X
+	help
+	  Read temperature and humidity through the SHT4x Zephyr driver and
+	  vibration through the nRF52840 SAADC. This backend requires the external
+	  sensors and analog signal conditioning described in the project docs.
+
+endchoice
+
+config SENTINEL_SIM_PROFILE
+	int "Deterministic sensor profile"
+	depends on SENTINEL_SENSOR_BACKEND_SIMULATED
+	default 4
+	range 0 4
+	help
+	  0 normal, 1 warning, 2 critical, 3 sensor fault, 4 cycle through all profiles.
+
+config SENTINEL_PERSISTENCE
+	bool "Persist configuration with Zephyr Settings and NVS"
+	default y
+	select FLASH
+	select FLASH_PAGE_LAYOUT
+	select FLASH_MAP
+	select NVS
+	select SETTINGS
+	select SETTINGS_RUNTIME
+	help
+	  Store validated Sentinel configuration values through Zephyr Settings
+	  backed by NVS.
+
+config SENTINEL_ADXL1002_SENSITIVITY_UV_PER_G
+	int "ADXL1002 nominal sensitivity at selected supply (microvolts per g)"
+	depends on SENTINEL_SENSOR_BACKEND_NRF52840
+	default 24000
+	range 1000 100000
+	help
+	  Nominal starting value for a 3.0 V supply, scaled from the ADXL1002
+	  typical 40 mV/g sensitivity at 5 V. Confirm the actual supply and
+	  calibrate against a known vibration source before using physical data.
