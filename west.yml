@@ -1,0 +1,11 @@
+manifest:
+  remotes:
+    - name: nrf
+      url-base: https://github.com/nrfconnect
+  projects:
+    - name: nrf
+      remote: nrf
+      revision: v3.4.0
+      import: true
+  self:
+    path: sentinel-ble
