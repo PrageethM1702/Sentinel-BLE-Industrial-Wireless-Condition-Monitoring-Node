@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+<title id="title">SENTINEL-BLE product architecture</title>
+<desc id="desc">BLE central and nRF52840 peripheral architecture, industrial sensor options and documented pin mappings, telemetry and alarm notifications to the central, and configuration writes back to the peripheral.</desc>
+<defs><marker id="telemetryArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#347C56"/></marker><marker id="alarmArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#A84A46"/></marker><marker id="configArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#A16A23"/></marker></defs>
+<rect width="1600" height="980" fill="#F3F6F4"/>
+<text x="60" y="57" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" >SENTINEL-BLE  /  PRODUCT ARCHITECTURE</text>
+<text x="60" y="84" fill="#536764" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" >nRF52840 · Zephyr RTOS · custom BLE telemetry and alarm service</text>
+<rect x="60" y="132" width="550" height="780" rx="12" fill="#FFFFFF" stroke="#B6C4C0" stroke-width="1.5"/>
+<path d="M72 132 H598 Q610 132 610 144 V218 H60 V144 Q60 132 72 132" fill="#36714A"/>
+<text x="90" y="170" fill="#DDF0DF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.4">CENTRAL DEVICE</text>
+<text x="90" y="197" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" >nRF52840 · Zephyr BLE central</text>
+<rect x="990" y="132" width="550" height="780" rx="12" fill="#FFFFFF" stroke="#B6C4C0" stroke-width="1.5"/>
+<path d="M1002 132 H1528 Q1540 132 1540 144 V218 H990 V144 Q990 132 1002 132" fill="#286775"/>
+<text x="1020" y="170" fill="#DCECEF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.4">PERIPHERAL DEVICE</text>
+<text x="1020" y="197" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" >nRF52840 · Zephyr BLE peripheral</text>
+<rect x="98" y="250" width="474" height="72" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="98" y="250" width="5" height="72" rx="2" fill="#36714A"/>
+<text x="119" y="291.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start" >BLE scanner + connection manager</text>
+<rect x="98" y="345" width="474" height="72" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="98" y="345" width="5" height="72" rx="2" fill="#36714A"/>
+<text x="119" y="386.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start" >GATT client · discovery / read / write</text>
+<rect x="98" y="440" width="474" height="72" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="98" y="440" width="5" height="72" rx="2" fill="#36714A"/>
+<text x="119" y="481.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start" >Telemetry decoder · fixed-width LE</text>
+<rect x="98" y="535" width="474" height="72" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="98" y="535" width="5" height="72" rx="2" fill="#36714A"/>
+<text x="119" y="576.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start" >Alarm monitoring · state updates</text>
+<rect x="98" y="630" width="474" height="72" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="98" y="630" width="5" height="72" rx="2" fill="#36714A"/>
+<text x="119" y="671.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start" >Configuration manager · thresholds</text>
+<rect x="98" y="725" width="474" height="72" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="98" y="725" width="5" height="72" rx="2" fill="#36714A"/>
+<text x="119" y="766.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start" >UART diagnostic output</text>
+<rect x="1028" y="238" width="474" height="58" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="1028" y="238" width="5" height="58" rx="2" fill="#286775"/>
+<text x="1049" y="272.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" >BLE GATT server · telemetry / alarms</text>
+<rect x="1028" y="306" width="474" height="58" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="1028" y="306" width="5" height="58" rx="2" fill="#286775"/>
+<text x="1049" y="340.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" >Sensor abstraction layer</text>
+<rect x="1028" y="374" width="474" height="58" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="1028" y="374" width="5" height="58" rx="2" fill="#286775"/>
+<text x="1049" y="408.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" >Simulated sensor provider · default</text>
+<rect x="1028" y="442" width="474" height="58" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="1028" y="442" width="5" height="58" rx="2" fill="#286775"/>
+<text x="1049" y="476.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" >Sensirion SHT45 · I2C0 P0.26 / P0.27</text>
+<rect x="1028" y="510" width="474" height="58" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="1028" y="510" width="5" height="58" rx="2" fill="#286775"/>
+<text x="1049" y="544.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" >Analog Devices ADXL1002 · AIN0 P0.02</text>
+<rect x="1028" y="578" width="474" height="58" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="1028" y="578" width="5" height="58" rx="2" fill="#286775"/>
+<text x="1049" y="612.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" >Alarm state machine · 100 mg hysteresis</text>
+<rect x="1028" y="646" width="474" height="58" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="1028" y="646" width="5" height="58" rx="2" fill="#286775"/>
+<text x="1049" y="680.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" >Configuration manager · validation</text>
+<rect x="1028" y="714" width="474" height="58" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="1028" y="714" width="5" height="58" rx="2" fill="#286775"/>
+<text x="1049" y="748.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" >Persistent storage · Zephyr Settings / NVS</text>
+<rect x="1028" y="782" width="474" height="58" rx="7" fill="#F5F8F6" stroke="#D6E0DC"/>
+<rect x="1028" y="782" width="5" height="58" rx="2" fill="#286775"/>
+<text x="1049" y="816.0" fill="#152327" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" >Device diagnostics · firmware / uptime / UART</text>
+<rect x="685" y="142" width="230" height="82" rx="9" fill="#E7EEF0" stroke="#6F8C91" stroke-width="1.5"/>
+<text x="800" y="174" fill="#31515A" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing=".8">BLE WIRELESS MEDIUM</text>
+<text x="800" y="198" fill="#536764" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" >standard BLE controller</text>
+<path d="M610 176 H685 M915 176 H990" stroke="#6F8C91" stroke-width="1.7" stroke-dasharray="5 5"/>
+<circle cx="650" cy="176" r="3" fill="#6F8C91"/><circle cx="950" cy="176" r="3" fill="#6F8C91"/>
+<line x1="990" y1="405" x2="620" y2="405" stroke="#347C56" stroke-width="3" marker-end="url(#telemetryArrow)"/>
+<text x="800" y="386" fill="#347C56" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" >TELEMETRY  ·  peripheral → central</text>
+<line x1="990" y1="520" x2="620" y2="520" stroke="#A84A46" stroke-width="3" marker-end="url(#alarmArrow)"/>
+<text x="800" y="501" fill="#A84A46" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" >ALARM NOTIFICATIONS  ·  peripheral → central</text>
+<line x1="620" y1="635" x2="990" y2="635" stroke="#A16A23" stroke-width="3" marker-end="url(#configArrow)"/>
+<text x="800" y="616" fill="#A16A23" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" >CONFIGURATION WRITES  ·  central → peripheral</text>
+<rect x="600" y="833" width="400" height="45" rx="6" fill="#EDF2EF" stroke="#C6D2CD"/>
+<text x="800" y="853" fill="#536764" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" text-anchor="middle" >Simulated provider is default · hardware provider is optional</text>
+<text x="800" y="869" fill="#536764" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="400" text-anchor="middle" >Battery estimate remains simulated</text>
+<text x="800" y="948" fill="#536764" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle" >SHT45: I2C0 P0.26/P0.27 · ADXL1002: SAADC AIN0/P0.02 · physical validation not performed</text>
+</svg>
